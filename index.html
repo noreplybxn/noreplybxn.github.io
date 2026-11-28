@@ -1,29 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Website</title>
-    <style>
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            line-height: 1.6;
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 20px;
-            color: #333;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Meta Tags -->
+  <title>BIP39 to SLIP39 Converter — Upgrade Your Seed to Shamir Backup</title>
+  <meta name="description" content="Free, open-source tool to split your BIP39 mnemonic entropy into SLIP39 Shamir Secret Sharing shares. 100% client-side, no data leaves your browser.">
+  <meta name="keywords" content="BIP39, SLIP39, Shamir Secret Sharing, mnemonic, seed phrase, crypto backup, wallet security, Shamir backup">
+  <meta name="author" content="SLIP39 Tools">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BIP39 to SLIP39 Converter — Shamir Secret Sharing">
+  <meta property="og:description" content="Split your BIP39 seed entropy into SLIP39 Shamir shares. Threshold-based backup for maximum security. 100% offline.">
+  <meta property="og:image" content="">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BIP39 to SLIP39 Converter">
+  <meta name="twitter:description" content="Upgrade your single seed phrase to Shamir Secret Sharing with configurable thresholds.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BIP39 to SLIP39 Converter",
+    "description": "Split BIP39 mnemonic entropy into SLIP39 Shamir Secret Sharing shares with configurable thresholds and groups.",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "browserRequirements": "Requires JavaScript and Web Crypto API"
+  }
+  </script>
 </head>
 <body>
 
-    <header>
-        <h1>Welcome to My Website</h1>
+  <div class="container">
+
+    <!-- ========== HERO ========== -->
+    <header class="hero" id="hero">
+      <div class="hero__badge">
+        <span class="hero__badge-dot"></span>
+        100% Client-Side · Open Source
+      </div>
+      <h1 class="hero__title">
+        Upgrade <span class="hero__title-gradient">BIP39 → SLIP39</span>
+      </h1>
+      <p class="hero__subtitle">
+        Split your seed phrase entropy into Shamir Secret Sharing shares.
+        Configure thresholds, distribute securely, eliminate single points of failure.
+      </p>
     </header>
 
-    <main>
-        <p>This is a simple starting template for your web page.</p>
-    </main>
+    <!-- ========== SECURITY BANNER ========== -->
+    <div class="security-banner" id="security-banner">
+      <span class="security-banner__icon">🔒</span>
+      <div>
+        <strong>Security Notice:</strong> All operations run entirely in your browser.
+        No data is transmitted to any server.
+      </div>
+    </div>
+
+    <!-- ========== TABS ========== -->
+    <div class="tabs" id="main-tabs" role="tablist">
+      <button class="tab-btn active" role="tab" data-tab="split" id="tab-split" aria-selected="true">
+        🔀 Split (BIP39 → SLIP39)
+      </button>
+      <button class="tab-btn" role="tab" data-tab="recover" id="tab-recover" aria-selected="false">
+        🔄 Recover (SLIP39 → Entropy)
+      </button>
+    </div>
+
+    <!-- ========== SPLIT TAB ========== -->
+    <div class="tab-content active" id="content-split" role="tabpanel">
+
+      <!-- Step Indicator -->
+      <div class="step-indicator" id="step-indicator">
+        <div class="step active" data-step="1">
+          <div class="step__circle">1</div>
+          <span class="step__label">Enter Mnemonic</span>
+        </div>
+        <div class="step__line"></div>
+        <div class="step" data-step="2">
+          <div class="step__circle">2</div>
+          <span class="step__label">Configure</span>
+        </div>
+        <div class="step__line"></div>
+        <div class="step" data-step="3">
+          <div class="step__circle">3</div>
+          <span class="step__label">Generate</span>
+        </div>
+        <div class="step__line"></div>
+        <div class="step" data-step="4">
+          <div class="step__circle">4</div>
+          <span class="step__label">Shares</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Enter Mnemonic -->
+      <div class="wizard-step" id="wizard-step-1">
+        <div class="glass-card">
+          <h2 class="glass-card__title">
+            <span class="icon">📝</span> Enter Your BIP39 Mnemonic
+          </h2>
+          <div class="form-group">
+            <label class="form-label" for="bip39-input">
+              Seed Phrase <span class="hint">(12, 15, 18, 21, or 24 words)</span>
+            </label>
+            <textarea
+              id="bip39-input"
+              placeholder="abandon ability able about above absent absorb abstract absurd abuse access accident..."
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+            ></textarea>
+            <div id="bip39-validation" class="hidden"></div>
+          </div>
+
+          <div class="form-group mt-md">
+
+          </div>
+
+          <div class="info-box">
+            <span class="icon">ℹ️</span>
+            <div>
+              Enter your existing BIP39 mnemonic phrase. Clicking <strong>Validate & Continue →</strong> will validate the seed phrase and proceed to SLIP39 share generation.
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-primary btn-block" id="btn-validate" disabled>
+              Validate & Continue →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Configure Shares -->
+      <div class="wizard-step hidden" id="wizard-step-2">
+        <div class="glass-card">
+          <h2 class="glass-card__title">
+            <span class="icon">⚙️</span> Configure Shares
+          </h2>
+
+          <div class="form-group">
+            <label class="form-label">Total Shares (N)</label>
+            <div class="range-group">
+              <input type="range" id="total-shares" min="2" max="16" value="5">
+              <span class="range-value" id="total-shares-val">5</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Required Threshold (M) <span class="hint">— shares needed to recover</span></label>
+            <div class="range-group">
+              <input type="range" id="threshold" min="2" max="5" value="3">
+              <span class="range-value" id="threshold-val">3</span>
+            </div>
+          </div>
+
+          <div id="threshold-summary" class="validation-msg info mt-md">
+            <span>🛡️</span>
+            <span>Any <strong>3</strong> of <strong>5</strong> shares will be needed to recover your entropy.</span>
+          </div>
+
+          <div class="info-box warning-box mt-lg">
+            <span class="icon">⚠️</span>
+            <div>
+              <strong>Important:</strong> Store each share in a different secure location.
+              If you lose more than <span id="max-loss">2</span> shares, your entropy
+              cannot be recovered.
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-secondary" id="btn-back-1">← Back</button>
+            <button class="btn btn-primary" id="btn-configure" style="flex:1">
+              Review Configuration →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Review & Generate -->
+      <div class="wizard-step hidden" id="wizard-step-3">
+        <div class="glass-card">
+          <h2 class="glass-card__title">
+            <span class="icon">🔍</span> Review & Generate
+          </h2>
+
+          <div class="config-grid">
+            <div class="form-group">
+              <label class="form-label">Entropy</label>
+              <div id="review-entropy" style="font-family:var(--font-mono);font-size:0.85rem;color:var(--text-secondary);word-break:break-all;"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Entropy Size</label>
+              <div id="review-entropy-size" style="color:var(--text-secondary);"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Total Shares</label>
+              <div id="review-total" style="color:var(--text-secondary);font-size:1.2rem;font-weight:700;"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Threshold</label>
+              <div id="review-threshold" style="color:var(--text-secondary);font-size:1.2rem;font-weight:700;"></div>
+            </div>
+          </div>
+
+          <div class="info-box mt-md">
+            <span class="icon">🎲</span>
+            <div>
+              Cryptographically secure random polynomials will be generated using
+              <code>crypto.getRandomValues()</code> for the Shamir split.
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-secondary" id="btn-back-2">← Back</button>
+            <button class="btn btn-success" id="btn-generate" style="flex:1">
+              🔐 Generate SLIP39 Shares
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Display Shares -->
+      <div class="wizard-step hidden" id="wizard-step-4">
+        <div class="glass-card">
+          <h2 class="glass-card__title">
+            <span class="icon">🎉</span> Your SLIP39 Shares
+          </h2>
+          <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:var(--space-lg);">
+            Write down each share and store them in separate, secure locations.
+            You will need <strong id="shares-needed">3</strong> of
+            <strong id="shares-total">5</strong> shares to recover your entropy.
+          </p>
+          <div class="shares-grid" id="shares-output"></div>
+
+          <div class="btn-group mt-xl" style="flex-wrap:wrap;">
+            <button class="btn btn-secondary" id="btn-print" onclick="window.print()">🖨️ Print</button>
+            <button class="btn btn-secondary" id="btn-copy-all">📋 Copy All</button>
+            <button class="btn btn-secondary" id="btn-download">💾 Download Backup</button>
+            <button class="btn btn-secondary" id="btn-export-encrypted">🔐 Export Encrypted</button>
+            <button class="btn btn-primary" id="btn-restart" style="flex:1;min-width:100%;">
+              🔄 Start Over
+            </button>
+          </div>
+
+          <!-- Encrypt Modal -->
+          <div class="modal-overlay hidden" id="encrypt-modal">
+            <div class="glass-card" style="max-width:420px;margin:15vh auto;">
+              <h2 class="glass-card__title"><span class="icon">🔐</span> Encrypt Backup</h2>
+              <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:var(--space-lg);">
+                Set a strong password to encrypt your shares with AES-256-GCM. You will need this password to decrypt the file later.
+              </p>
+              <div class="form-group">
+                <label class="form-label" for="encrypt-password">Password</label>
+                <input type="password" id="encrypt-password" placeholder="Enter a strong password..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="encrypt-password-confirm">Confirm Password</label>
+                <input type="password" id="encrypt-password-confirm" placeholder="Confirm password..." />
+              </div>
+              <div id="encrypt-error" class="hidden"></div>
+              <div class="btn-group">
+                <button class="btn btn-secondary" id="btn-encrypt-cancel">Cancel</button>
+                <button class="btn btn-success" id="btn-encrypt-confirm" style="flex:1">🔐 Encrypt & Download</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== RECOVER TAB ========== -->
+    <div class="tab-content" id="content-recover" role="tabpanel">
+      <div class="glass-card">
+        <h2 class="glass-card__title">
+          <span class="icon">🔄</span> Recover Entropy from SLIP39 Shares
+        </h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:var(--space-lg);">
+          Enter enough SLIP39 shares to meet the threshold and reconstruct your original entropy.
+        </p>
+
+        <div class="recovery-share-inputs" id="recovery-inputs">
+          <div class="recovery-share-input" data-index="0">
+            <label>Share 1</label>
+            <textarea placeholder="Enter SLIP39 share mnemonic..." rows="2"
+              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+          </div>
+          <div class="recovery-share-input" data-index="1">
+            <label>Share 2</label>
+            <textarea placeholder="Enter SLIP39 share mnemonic..." rows="2"
+              autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+          </div>
+        </div>
+
+        <div class="btn-group mt-lg">
+          <button class="btn btn-secondary" id="btn-add-share">+ Add Share</button>
+          <button class="btn btn-success" id="btn-recover" style="flex:1">
+            🔓 Recover Entropy
+          </button>
+        </div>
+
+        <div id="recovery-result" class="hidden"></div>
+      </div>
+    </div>
+
+    <!-- ========== COMPARISON TABLE ========== -->
+    <section class="comparison-section" id="comparison" aria-label="BIP39 vs SLIP39 comparison">
+      <h2>BIP39 vs SLIP39 <span class="hero__title-gradient">Comparison</span></h2>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>BIP39</th>
+            <th>SLIP39</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Backup Structure</td>
+            <td>Single phrase</td>
+            <td>Multiple shares</td>
+          </tr>
+          <tr>
+            <td>Wordlist Size</td>
+            <td>2,048 words</td>
+            <td>1,024 words</td>
+          </tr>
+          <tr>
+            <td>Security Model</td>
+            <td>All-or-nothing</td>
+            <td>M-of-N threshold</td>
+          </tr>
+          <tr>
+            <td>Redundancy</td>
+            <td>Copy the same phrase</td>
+            <td>Distributed parts</td>
+          </tr>
+          <tr>
+            <td>Single Point of Failure</td>
+            <td>✗ Yes</td>
+            <td>✓ Eliminated</td>
+          </tr>
+          <tr>
+            <td>Partial Compromise</td>
+            <td>Full exposure</td>
+            <td>No information leaked</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="faq-section" id="faq" aria-label="Frequently asked questions">
+      <h2>Frequently Asked <span class="hero__title-gradient">Questions</span></h2>
+
+      <article class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What is Shamir's Secret Sharing (SSS)?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer" role="region">
+          <div class="faq-answer__inner">
+            Shamir's Secret Sharing is a cryptographic algorithm that splits a secret into
+            multiple shares. A predefined threshold number of shares is required to reconstruct
+            the original secret. Possessing fewer shares than the threshold reveals absolutely
+            no information about the secret — this is information-theoretically secure.
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Are BIP39 and SLIP39 compatible?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer" role="region">
+          <div class="faq-answer__inner">
+            No. BIP39 and SLIP39 use different key derivation methods. This tool splits the
+            raw entropy from your BIP39 mnemonic into SLIP39 shares. When you reconstruct
+            from SLIP39, you get the same entropy back, which you can then convert back
+            to the same BIP39 mnemonic. However, SLIP39's own key derivation (used by
+            Trezor wallets) would produce different wallet keys.
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          Is this tool safe to use?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer" role="region">
+          <div class="faq-answer__inner">
+            This tool runs 100% in your browser — no data is sent to any server. However,
+            for maximum security with real funds, you should: (1) download the page and run it
+            offline, (2) use an air-gapped computer, (3) verify the source code.
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What happens if I lose some shares?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer" role="region">
+          <div class="faq-answer__inner">
+            With an M-of-N configuration (e.g., 3-of-5), you can lose up to N−M shares
+            (e.g., 2 shares) and still recover your secret. If you lose more than that,
+            recovery is impossible — this is by design for security. Choose your threshold
+            carefully based on your risk tolerance.
+          </div>
+        </div>
+      </article>
+
+      <article class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          What entropy sizes are supported?
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-answer" role="region">
+          <div class="faq-answer__inner">
+            This tool supports all standard BIP39 mnemonic lengths: 12 words (128-bit entropy),
+            15 words (160 bits), 18 words (192 bits), 21 words (224 bits), and 24 words
+            (256-bit entropy). The resulting SLIP39 shares will be 20 or 33 words long
+            depending on the entropy size.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <div class="supported-wallets">
+        <h3 class="supported-wallets__title">
+          <span>🛡️</span> Supported SLIP39 Wallets & Hardware
+        </h3>
+        <p class="supported-wallets__subtitle">
+          SLIP-0039 Shamir Secret Sharing is natively supported by leading hardware and software wallets:
+        </p>
+
+        <div class="wallet-grid">
+          <!-- Trezor -->
+          <div class="wallet-card">
+            <div class="wallet-card__icon wallet-card__icon--trezor">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M12 2L4 6v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V6l-8-4zm0 4a3 3 0 0 1 3 3v2h-6V9a3 3 0 0 1 3-3zm4 11.23c-1.12.87-2.51 1.54-4 1.77-1.49-.23-2.88-.9-4-1.77V13h8v4.23z"/>
+              </svg>
+            </div>
+            <div class="wallet-card__info">
+              <div class="wallet-card__name">Trezor</div>
+              <div class="wallet-card__desc">Model T, Safe 3, Safe 5</div>
+            </div>
+          </div>
+
+          <!-- Electrum -->
+          <div class="wallet-card">
+            <div class="wallet-card__icon wallet-card__icon--electrum">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M11 15H6l7-14v8h5l-7 14v-8z"/>
+              </svg>
+            </div>
+            <div class="wallet-card__info">
+              <div class="wallet-card__name">Electrum Wallet</div>
+              <div class="wallet-card__desc">Desktop Bitcoin Wallet</div>
+            </div>
+          </div>
+
+          <!-- Keystone -->
+          <div class="wallet-card">
+            <div class="wallet-card__icon wallet-card__icon--keystone">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/>
+              </svg>
+            </div>
+            <div class="wallet-card__info">
+              <div class="wallet-card__name">Keystone</div>
+              <div class="wallet-card__desc">Air-gapped Hardware</div>
+            </div>
+          </div>
+
+          <!-- OneKey -->
+          <div class="wallet-card">
+            <div class="wallet-card__icon wallet-card__icon--onekey">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M7 2v11h3v9l7-12h-4l4-8H7z"/>
+              </svg>
+            </div>
+            <div class="wallet-card__info">
+              <div class="wallet-card__name">OneKey</div>
+              <div class="wallet-card__desc">Hardware & Software</div>
+            </div>
+          </div>
+
+          <!-- Sparrow -->
+          <div class="wallet-card">
+            <div class="wallet-card__icon wallet-card__icon--sparrow">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+              </svg>
+            </div>
+            <div class="wallet-card__info">
+              <div class="wallet-card__name">Sparrow Wallet</div>
+              <div class="wallet-card__desc">Air-gapped Bitcoin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          BIP39 → SLIP39 Upgrade Tool · 100% Client-Side · Open Source ·
+          <a href="https://github.com/satoshilabs/slips/blob/master/slip-0039.md" target="_blank" rel="noopener">SLIP39 Specification</a>
+        </p>
+        <p class="mt-sm">
+          Built with ❤️ for the cryptocurrency community. Use at your own risk.
+        </p>
+      </div>
+    </footer>
+
+  </div><!-- /.container -->
+
+  <!-- Copy Toast -->
+  <div class="copy-toast" id="copy-toast">✓ Copied to clipboard</div>
+
+  <!-- Scripts -->
+  <script src="bip39_words.js"></script>
+  <script src="slip39_words.js"></script>
+  <script src="bip39.js"></script>
+  <script src="slip39.js"></script>
+  <script src="app.js"></script>
 
 </body>
 </html>
